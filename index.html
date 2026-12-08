@@ -3,123 +3,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>喝水 & 運動打卡</title>
+<meta name="theme-color" content="#0E2638">
+<title>喝水打卡｜Ian & Sonia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f7fb;--card:#fff;--ink:#1d2b3a;--sub:#6b7c8f;--line:#e3ebf2;--ok:#22b07d;--bad:#ef5b5b;--me:#3b8bff}
+:root{
+  --sea:#0E2638; --sea2:#17405A; --mist:#EEF3F5; --paper:#FFFFFF;
+  --ink:#0E2638; --sub:#5E7383; --line:#DCE5EA;
+  --ian:#2EC5CE; --sonia:#A88BFF; --gold:#FFC94D; --coral:#FF7A59; --amber:var(--coral); --mint:var(--gold);
+  --me:var(--ian);
+  --num:"Bricolage Grotesque",-apple-system,sans-serif;
+  --zh:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);padding:16px 14px 40px;max-width:720px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-h1{font-size:20px}
-.who{font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer}
-.status{font-size:11px;color:var(--bad);margin-left:6px}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(30,60,90,.06)}
-.card h2{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card h2 small{font-weight:400;color:var(--sub);font-size:12px}
-.bottles{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
-.bottle svg{width:100%;max-width:150px;height:auto}
-.name{font-weight:700;margin-top:4px}
-.amt{font-size:14px;color:var(--sub);margin-top:2px}
-.streak{font-size:12px;color:#e0812b;margin-top:2px;min-height:16px}
-.badge{display:inline-block;margin-top:6px;font-size:12px;padding:3px 10px;border-radius:12px;background:#eef3f8;color:var(--sub)}
-.badge.ok{background:#dcf6ea;color:var(--ok);font-weight:700}
-.water{transition:transform 1.1s cubic-bezier(.3,1.25,.5,1)}
-.wave{animation:wave 2.4s linear infinite}
-@keyframes wave{to{transform:translateX(-60px)}}
-.outline{transition:stroke .4s}
-button{font:inherit;border:none;cursor:pointer;border-radius:12px}
-.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.add{background:color-mix(in srgb,var(--me) 12%,#fff);color:var(--me);padding:12px 4px;font-weight:700;font-size:16px}
-.add:active{transform:scale(.96)}
-.row{display:flex;gap:8px;margin-top:8px}
-.row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit}
-.row .go{padding:10px 14px;background:var(--me);color:#fff}
-.row .undo{padding:10px 12px;background:#f1f4f7;color:var(--sub)}
-.log{margin-top:10px;font-size:12px;color:var(--sub);line-height:1.8}
-.nav{background:#f1f4f7;color:var(--sub);width:32px;height:32px;font-size:18px}
-.nav:disabled{opacity:.3}
-.person{margin-bottom:14px}
-.person:last-child{margin-bottom:0}
-.phead{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:6px}
-.phead b{font-size:14px}
-.phead span{font-size:12px;color:var(--sub)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.day{position:relative;height:64px;border-radius:10px;background:#f1f5f9;overflow:hidden;text-align:center;font-size:11px;color:var(--sub);user-select:none}
-.day .fill{position:absolute;left:0;right:0;bottom:0;opacity:.35;transition:height .6s}
-.day.full .fill{opacity:.6}
-.day .dn,.day .dd,.day .ex{position:relative;display:block}
-.day .dn{padding-top:4px}
-.day .dd{font-weight:700;color:var(--ink);font-size:13px}
-.day .ex{font-size:16px;height:20px}
-.day.today{outline:2px solid var(--ink);outline-offset:-2px}
-.day.mine{cursor:pointer}
-.day.future{opacity:.4}
-.hint{font-size:11px;color:var(--sub);margin-top:6px}
-.settle{margin-top:14px;padding:12px;border-radius:12px;background:#f6f8fb;font-size:14px;line-height:1.7}
-.settle .draw{margin-top:8px;padding:10px 16px;background:#ff8a3d;color:#fff;font-weight:700}
-.pun{margin-top:6px;padding:10px;border-radius:10px;background:#fff3e8;color:#a24d0c;font-weight:700}
-.pun label{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:6px}
-.pass{color:var(--ok);font-weight:700}.fail{color:var(--bad);font-weight:700}
-details{font-size:13px;color:var(--sub)}
-details summary{cursor:pointer;font-weight:700;color:var(--ink)}
-details ol{padding-left:20px;margin:6px 0 10px;line-height:1.7}
-.overlay{position:fixed;inset:0;background:rgba(20,35,50,.45);display:none;align-items:center;justify-content:center;z-index:9}
+html{background:var(--mist)}
+body{font-family:var(--zh);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:48px}
+button{font:inherit;border:none;cursor:pointer;background:none;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(120% 80% at 50% 0%,var(--sea2) 0%,var(--sea) 70%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 64px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.date{font-size:15px;opacity:.75}
+.date b{font-family:var(--num);font-size:22px;font-weight:700;opacity:1;color:#fff;margin-right:6px}
+.chip{display:flex;align-items:center;gap:6px;font-size:13px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--me)}
+.offline{font-size:12px;color:var(--gold);margin-top:6px;min-height:0}
+.bottles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:18px}
+.bottle{position:relative;text-align:center}
+.bottle svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto;overflow:visible}
+.water{transition:transform 1.2s cubic-bezier(.25,1.3,.45,1)}
+.wave1{animation:drift 3.2s linear infinite}
+.wave2{animation:drift 5s linear infinite reverse}
+@keyframes drift{to{transform:translateX(-60px)}}
+.bub{animation:rise 3.6s ease-in infinite;opacity:0}
+.bub:nth-of-type(2){animation-delay:1.2s}
+.bub:nth-of-type(3){animation-delay:2.3s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-120px);opacity:0}}
+.glass{transition:stroke .5s}
+.who-name{font-weight:700;font-size:15px;margin-top:6px}
+.ml{font-family:var(--num);font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:2px}
+.ml small{font-size:14px;font-weight:500;opacity:.6;margin-left:2px}
+.left{font-size:13px;opacity:.7;margin-top:2px;min-height:18px}
+.left.ok{color:var(--mint);opacity:1;font-weight:700}
+.streak{font-size:12px;color:var(--gold);min-height:16px;margin-top:2px}
+.pop{position:absolute;left:50%;top:30%;font-family:var(--num);font-weight:800;font-size:22px;pointer-events:none;transform:translate(-50%,0);animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50px)}}
+
+/* ---------- Dock ---------- */
+.dock{background:var(--paper);border-radius:24px;margin-top:-40px;position:relative;padding:18px 16px 16px;box-shadow:0 12px 30px -12px rgba(14,38,56,.25)}
+.dock h2{font-size:14px;font-weight:700;margin-bottom:12px}
+.dock h2 span{font-weight:400;color:var(--sub);font-size:12px;margin-left:6px}
+.cups{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cup{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:112px;border-radius:16px;background:var(--mist);padding:12px 4px 10px;transition:transform .12s,background .2s}
+.cup:active{transform:scale(.95)}
+.cup svg{display:block}
+.cup b{font-family:var(--num);font-size:20px;font-weight:800;line-height:1}
+.cup small{font-size:11px;color:var(--sub);margin-left:1px;font-family:var(--num);font-weight:500}
+.cup:hover{background:color-mix(in srgb,var(--me) 12%,var(--mist))}
+.custom{display:flex;gap:8px;margin-top:10px}
+.custom input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-family:var(--num);font-size:16px;background:var(--paper);color:var(--ink)}
+.custom input::placeholder{font-family:var(--zh);color:#9aaab5;font-size:14px}
+.btn{padding:11px 16px;border-radius:14px;font-weight:700;font-size:14px}
+.btn.fill{background:var(--me);color:var(--sea)}
+.btn.ghost{color:var(--sub);background:var(--mist)}
+.log{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.log span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--mist);color:var(--sub);font-family:var(--num)}
+.log span b{color:var(--ink);font-weight:700;margin-left:4px}
+
+/* ---------- Week ---------- */
+section{margin-top:28px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sec-head h2{font-size:18px;font-weight:800}
+.sec-head h2 span{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px;font-family:var(--num)}
+.arrows{display:flex;gap:6px}
+.arrows button{width:36px;height:36px;border-radius:12px;background:var(--paper);border:1.5px solid var(--line);font-size:16px;color:var(--ink)}
+.arrows button:disabled{opacity:.35;cursor:default}
+.person{background:var(--paper);border-radius:20px;padding:14px 14px 12px;margin-bottom:10px}
+.p-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.p-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.p-name i{width:10px;height:10px;border-radius:50%}
+.meters{display:flex;gap:12px;font-size:12px;color:var(--sub)}
+.meter{display:flex;align-items:center;gap:5px}
+.meter b{font-family:var(--num);color:var(--ink);font-size:13px}
+.meter.done b{color:var(--mint)}
+.tubes{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.d{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--sub)}
+.d .wd{font-size:11px}
+.tube{position:relative;width:100%;max-width:34px;height:58px;border-radius:10px;background:var(--mist);overflow:hidden}
+.tube .lv{position:absolute;left:0;right:0;bottom:0;transition:height .6s;opacity:.45}
+.tube.full .lv{opacity:1}
+.tube .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:700;font-size:13px;color:var(--ink)}
+.tube.full .n{color:#fff}
+.d.today .tube{box-shadow:0 0 0 2px var(--ink)}
+.d.future{opacity:.35}
+.ex{height:22px;width:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ex.on{background:color-mix(in srgb,var(--c) 18%,#fff)}
+.ex.add{border:1.5px dashed var(--line);color:#b5c2cb;font-size:12px}
+.d.mine{cursor:pointer}
+.hint{font-size:12px;color:var(--sub);margin:4px 2px 0}
+
+/* ---------- Settlement ---------- */
+.ticket{margin-top:14px;background:var(--paper);border-radius:20px;padding:16px;position:relative;overflow:hidden}
+.ticket::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--amber)}
+.ticket.good::before{background:var(--mint)}
+.ticket h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.ticket p{font-size:13px;color:var(--sub);line-height:1.6}
+.res{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.res span{font-size:12px;padding:5px 10px;border-radius:999px;font-weight:700}
+.res .y{background:#FFF4D6;color:#9A6A00}
+.res .n{background:#FFE9E2;color:#C2462A}
+.pun{margin-top:12px;padding:14px;border-radius:14px;background:#FFF0EB}
+.pun .who{font-size:12px;color:#C2462A;font-weight:700}
+.pun .what{font-size:17px;font-weight:800;margin-top:4px;line-height:1.4}
+.pun label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);margin-top:10px;cursor:pointer}
+.pun input{width:18px;height:18px;accent-color:var(--coral)}
+.draw{margin-top:12px;width:100%;padding:14px;border-radius:14px;background:var(--coral);color:#fff;font-weight:800;font-size:15px}
+.reveal{animation:reveal .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes reveal{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+
+/* ---------- Rules ---------- */
+details{background:var(--paper);border-radius:20px;padding:16px;margin-top:28px}
+summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"＋";color:var(--sub)}
+details[open] summary::after{content:"－"}
+.rules{font-size:13px;color:var(--sub);line-height:1.7;margin-top:10px}
+.rules h4{color:var(--ink);font-size:14px;margin:14px 0 4px}
+.rules ol{padding-left:22px}
+
+/* ---------- Overlay ---------- */
+.overlay{position:fixed;inset:0;background:rgba(14,38,56,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
 .overlay.show{display:flex}
-.sheet{background:#fff;border-radius:18px;padding:22px;width:260px;text-align:center}
-.sheet h3{margin-bottom:14px}
-.sheet button{display:block;width:100%;padding:12px;margin-top:8px;font-weight:700;color:#fff}
-.warn{background:#fff1f1;color:var(--bad);padding:10px;border-radius:12px;font-size:13px;margin-bottom:12px;display:none}
+.sheet{background:var(--paper);border-radius:24px;padding:24px;width:100%;max-width:300px;text-align:center}
+.sheet h3{font-size:18px;font-weight:800}
+.sheet p{font-size:13px;color:var(--sub);margin:6px 0 16px}
+.sheet button{display:block;width:100%;padding:14px;margin-top:10px;border-radius:14px;font-weight:800;font-size:16px;color:var(--sea)}
+.warn{background:#FFF0E0;color:#B5650B;padding:12px 14px;border-radius:14px;font-size:13px;margin-top:14px;display:none}
+
+
+/* ---------- 達標動畫 ---------- */
+.bottle.done svg{filter:drop-shadow(0 0 16px rgba(255,201,77,.45))}
+.bottle.win svg{animation:jump 1s cubic-bezier(.3,1.5,.5,1)}
+@keyframes jump{0%{transform:none}18%{transform:translateY(6px) scale(1.06,.9)}45%{transform:translateY(-26px) scale(.95,1.07) rotate(-5deg)}65%{transform:translateY(-6px) rotate(4deg)}82%{transform:translateY(2px) scale(1.03,.97)}100%{transform:none}}
+.ring{position:absolute;left:50%;top:42%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:3px solid var(--gold);pointer-events:none;animation:ring 1.3s ease-out forwards}
+@keyframes ring{from{transform:scale(.2);opacity:1}to{transform:scale(2.8);opacity:0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.winbox{position:fixed;width:max-content;max-width:86vw;left:50%;top:38%;z-index:21;pointer-events:none;text-align:center;color:#fff;padding:22px 30px;border-radius:28px;background:rgba(14,38,56,.82);backdrop-filter:blur(8px);box-shadow:0 0 0 2px var(--gold),0 20px 60px rgba(0,0,0,.35);transform:translate(-50%,-50%) scale(0);opacity:0}
+.winbox.show{animation:win 2.8s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes win{0%{transform:translate(-50%,-50%) scale(.3) rotate(-8deg);opacity:0}14%{transform:translate(-50%,-50%) scale(1.08) rotate(2deg);opacity:1}24%{transform:translate(-50%,-50%) scale(1) rotate(0)}82%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-60%) scale(.9);opacity:0}}
+.winbox b{display:block;white-space:nowrap;font-family:var(--num);font-size:54px;font-weight:800;color:var(--gold);letter-spacing:-.02em;line-height:1}
+.winbox span{display:block;font-size:15px;margin-top:8px;opacity:.9}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>💧 喝水 & 運動打卡<span class="status" id="status"></span></h1>
-  <span class="who" id="who">選擇身分</span>
-</header>
-<div class="warn" id="warn">尚未設定 Firebase：請在 index.html 裡填入 firebaseConfig。</div>
 
-<div class="card">
-  <h2>今日喝水 <small id="todayLabel"></small></h2>
-  <div class="bottles" id="bottles"></div>
-  <div class="btns" id="quick"></div>
-  <div class="row">
-    <input id="custom" type="number" inputmode="numeric" placeholder="自訂 ml">
-    <button class="go" id="addCustom">加入</button>
-    <button class="undo" id="undo">撤銷</button>
+<div class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="date" id="date"></div>
+      <button class="chip" id="who"><i></i><span>選擇身分</span></button>
+    </div>
+    <div class="offline" id="status"></div>
+    <div class="bottles" id="bottles"></div>
   </div>
-  <div class="log" id="log"></div>
 </div>
 
-<div class="card">
-  <h2><button class="nav" id="prevW">‹</button><span id="wTitle"></span><button class="nav" id="nextW">›</button></h2>
-  <div id="week"></div>
-  <div class="hint">點自己那排的日期可標記 / 取消運動 🏃（色塊高度＝當天喝水進度）</div>
-  <div class="settle" id="settle"></div>
-</div>
+<div class="wrap">
+  <div class="dock">
+    <h2>喝了多少？<span id="dockHint"></span></h2>
+    <div class="cups" id="cups"></div>
+    <div class="custom">
+      <input id="custom" type="number" inputmode="numeric" placeholder="輸入其他 ml" aria-label="自訂 ml">
+      <button class="btn fill" id="addCustom">加入</button>
+      <button class="btn ghost" id="undo">撤銷</button>
+    </div>
+    <div class="log" id="log"></div>
+  </div>
+  <div class="warn" id="warn">還沒設定 Firebase：在 index.html 裡填入 firebaseConfig 後才能記錄。</div>
 
-<div class="card">
+  <section>
+    <div class="sec-head">
+      <h2 id="wTitle"></h2>
+      <div class="arrows">
+        <button id="prevW" aria-label="上一週">‹</button>
+        <button id="nextW" aria-label="下一週">›</button>
+      </div>
+    </div>
+    <div id="week"></div>
+    <p class="hint">點自己那排的圓圈，標記當天有運動</p>
+    <div id="settle"></div>
+  </section>
+
   <details>
-    <summary>規則 & 懲罰清單</summary>
-    <p style="margin:8px 0">每天 03:00 換日，週一開始算一週。<br>每人每週需「喝水達標 ≥ <span id="rDays"></span> 天」且「運動 ≥ <span id="rEx"></span> 天」，否則抽懲罰：一人沒達標抽單人懲罰，兩人都沒達標抽雙人懲罰。</p>
-    <b>單人懲罰</b><ol id="soloList"></ol>
-    <b>雙人懲罰</b><ol id="duoList"></ol>
+    <summary>規則與懲罰</summary>
+    <div class="rules">
+      <p>每天凌晨 <span id="rHour"></span>:00 換日，一週從週一開始。每人每週要喝水達標 <span id="rDays"></span> 天以上、運動 <span id="rEx"></span> 天以上。一人沒達標抽單人懲罰，兩人都沒達標就一起做雙人懲罰。</p>
+      <h4>單人懲罰</h4><ol id="soloList"></ol>
+      <h4>雙人懲罰</h4><ol id="duoList"></ol>
+    </div>
   </details>
 </div>
 
-<div class="overlay" id="pick"><div class="sheet"><h3>你是誰？</h3><div id="pickBtns"></div></div></div>
+<canvas id="fx"></canvas>
+<div class="winbox" id="win"><b>達標！</b><span id="winText"></span></div>
+
+<div class="overlay" id="pick">
+  <div class="sheet">
+    <h3>你是誰？</h3>
+    <p>這台裝置之後都會用這個身分記錄</p>
+    <div id="pickBtns"></div>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 // ===== 1. 貼上你的 Firebase 設定 =====
 const firebaseConfig = {
-  apiKey: "AIzaSyCs3YiF4Ye2XPZhIEl7fchff00YE6kC4HY",
-  authDomain: "water-tracker-e22d2.firebaseapp.com",
-  databaseURL: "https://water-tracker-e22d2-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "water-tracker-e22d2",
-  storageBucket: "water-tracker-e22d2.firebasestorage.app",
-  messagingSenderId: "364185564306",
-  appId: "1:364185564306:web:322200cd45267ddffba24b",
-  measurementId: "G-CVBBH86S5W"
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
 };
 
 // ===== 2. 規則設定 =====
@@ -129,35 +243,35 @@ const DAY_START_HOUR = 3;       // 幾點換日
 const WATER_DAYS_NEEDED = 5;    // 每週喝水需達標天數
 const EX_GOAL = 2;              // 每週運動天數
 const PEOPLE = {
-  kevin: { name: 'Kevin', color: '#3b8bff' },
-  sonia: { name: 'Sonia', color: '#ff6fa8' }
+  ian:   { name: 'Ian',   color: '#2EC5CE' },
+  sonia: { name: 'Sonia', color: '#A88BFF' }
 };
 const SOLO = [
-  '幫對方按摩 20 分鐘',
+  '幫對方按摩 10 分鐘',
   '下次約會由你全程規劃（餐廳＋行程）',
   '請對方吃一餐，由對方指定',
-  '當場深蹲 100 下 或 平板撐 3 分鐘（可分組）',
-  '幫對方拍 20 張照片，直到對方滿意為止',
+  '當場深蹲 50 下，或平板撐 3 分鐘',
+  '聽對方的話一整天',
   '手寫一張卡片給對方',
   '一週不能喝含糖飲料',
-  '幫對方跑腿或做一件對方指定的家事',
+  '幫對方跑腿，或做一件對方指定的家事',
   '煮一餐給對方吃',
-  '下週每天睡前傳喝水截圖給對方',
-  '讓對方決定你下次的運動內容',
-  '大頭貼換成對方挑的照片一天'
+  '幫對方準備一次隔天的早餐',
+  '答應對方一個合理的小要求',
+  '一整天只能叫對方「寶寶」'
 ];
 const DUO = [
   '週末一起早起晨跑（7:00 前出門）',
-  '一起爬一座山（象山、七星山之類）',
-  '週末一起騎 YouBike 20 公里',
+  '一起爬一座山（象山、七星山）',
+  '週末一起騎 YouBike 5 公里',
   '一起去操場跑 5 公里',
   '一起做一頓健康料理，不能叫外送',
-  '一起跟著 YouTube 跟練 40 分鐘',
-  '一起戒宵夜和含糖飲料一週',
-  '週末一起去游泳',
+  '一起跟鄭多燕跳 30 分鐘',
+  '一起去散步，走滿 10,000 步',
+  '一起去做一項運動',
   '下週目標升級：每天 3L',
-  '週末一起關手機半天出去走走',
-  '一起早起吃早餐（8:00 前到店）',
+  '一起做雙人瑜珈 30 分鐘',
+  '一起早睡一週（兩點前睡覺）',
   '一起把房間徹底打掃一次'
 ];
 
@@ -178,42 +292,71 @@ const entries = (k, p) => Object.entries(data.water?.[k]?.[p] || {});
 const total = (k, p) => entries(k, p).reduce((s, [, e]) => s + (+e.ml || 0), 0);
 const exercised = (k, p) => !!data.exercise?.[k]?.[p];
 const fmt = n => n.toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const WD = '一二三四五六日';
 
-// --- 水壺 ---
-const BODY = 'M38,30 h44 v12 q20,10 20,32 v128 q0,18 -18,18 h-48 q-18,0 -18,-18 v-128 q0,-22 20,-32 z';
-const TOP_Y = 44, BOT_Y = 220;
+// ---------- 水壺 ----------
+const BODY = 'M24,76 h72 q4,0 4,4 v150 q0,20 -20,20 h-40 q-20,0 -20,-20 v-150 q0,-4 4,-4 z';
+const TOP_Y = 86, BOT_Y = 250;
+const levelY = ml => BOT_Y - (BOT_Y - TOP_Y) * Math.min(ml / GOAL, 1);
 function bottleHTML(p) {
   const c = PEOPLE[p].color;
-  const ticks = [.25, .5, .75].map(f => { const y = BOT_Y - (BOT_Y - TOP_Y) * f; return `<line x1="18" x2="28" y1="${y}" y2="${y}" stroke="#b9c7d4" stroke-width="2"/>`; }).join('');
-  return `<div class="bottle">
-    <svg viewBox="0 0 120 226">
-      <defs><clipPath id="clip-${p}"><path d="${BODY}"/></clipPath></defs>
-      <rect x="42" y="8" width="36" height="22" rx="5" fill="${c}" opacity=".5"/>
-      <path d="${BODY}" fill="#f4f8fc"/>
+  const marks = [1000, 2000].map(v => { const y = levelY(v); return `<line x1="88" x2="96" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/><text x="85" y="${y + 3.5}" text-anchor="end" font-size="9" fill="rgba(255,255,255,.5)" font-family="Bricolage Grotesque, -apple-system, Helvetica, Arial, sans-serif">${v / 1000}L</text>`; }).join('');
+  const wave = 'M0,6 q15,-6 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 V280 H0Z';
+  return `<div class="bottle" id="bt-${p}">
+    <svg viewBox="0 0 120 256" role="img" aria-label="${PEOPLE[p].name} 的水壺">
+      <defs>
+        <clipPath id="clip-${p}"><path d="${BODY}"/></clipPath>
+        <linearGradient id="lid-${p}" x1="0" x2="1"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="color-mix(in srgb,${c} 75%,#fff)"/><stop offset="1" stop-color="color-mix(in srgb,${c} 80%,#000)"/></linearGradient>
+        <linearGradient id="liq-${p}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb,${c} 80%,#fff)"/><stop offset="1" stop-color="${c}"/></linearGradient>
+      </defs>
+      <!-- 提把 -->
+      <path d="M58,30 v-10 q0,-14 14,-14 h6 q14,0 14,14 v10" fill="none" stroke="url(#lid-${p})" stroke-width="7" stroke-linecap="round"/>
+      <!-- 吸嘴 -->
+      <path d="M30,32 q0,-12 12,-12 h8 q4,0 4,4 v8 z" fill="color-mix(in srgb,${c} 70%,#000)"/>
+      <!-- 蓋子 -->
+      <path d="M22,64 v-20 q0,-14 16,-14 h44 q16,0 16,14 v20 z" fill="url(#lid-${p})"/>
+      <rect x="54" y="40" width="12" height="9" rx="4.5" fill="rgba(255,255,255,.55)"/>
+      <!-- 頸圈 -->
+      <rect x="20" y="62" width="80" height="14" rx="4" fill="color-mix(in srgb,${c} 55%,#0E2638)"/>
+      <!-- 瓶身 -->
+      <path d="${BODY}" fill="rgba(255,255,255,.07)"/>
       <g clip-path="url(#clip-${p})">
-        <g class="water" id="w-${p}" style="transform:translateY(${BOT_Y + 8}px)">
-          <path class="wave" fill="${c}" fill-opacity=".8" d="M0,6 q15,-6 30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 t30,0 V240 H0Z"/>
+        <g class="water" id="w-${p}" style="transform:translateY(${BOT_Y + 10}px)">
+          <path class="wave2" fill="${c}" fill-opacity=".45" transform="translate(-20,-3)" d="${wave}"/>
+          <path class="wave1" fill="url(#liq-${p})" d="${wave}"/>
+          <circle class="bub" cx="45" cy="170" r="2.5" fill="rgba(255,255,255,.6)"/>
+          <circle class="bub" cx="72" cy="180" r="1.8" fill="rgba(255,255,255,.6)"/>
+          <circle class="bub" cx="58" cy="190" r="2.2" fill="rgba(255,255,255,.6)"/>
         </g>
       </g>
-      ${ticks}
-      <path class="outline" id="o-${p}" d="${BODY}" fill="none" stroke="#b9c7d4" stroke-width="3"/>
-      <text id="t-${p}" x="60" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2b3a">0%</text>
+      ${marks}
+      <line x1="20" x2="100" y1="${TOP_Y}" y2="${TOP_Y}" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M31,92 v130" stroke="rgba(255,255,255,.25)" stroke-width="5" stroke-linecap="round"/>
+      <path class="glass" id="g-${p}" d="${BODY}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2.5"/>
+      <text id="t-${p}" x="60" y="172" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Bricolage Grotesque, -apple-system, Helvetica, Arial, sans-serif">0%</text>
     </svg>
-    <div class="name" style="color:${c}">${PEOPLE[p].name}${p === me ? '（我）' : ''}</div>
-    <div class="amt" id="a-${p}"></div>
+    <div class="who-name" style="color:${c}">${PEOPLE[p].name}${p === me ? '（我）' : ''}</div>
+    <div class="ml" id="a-${p}">0<small>ml</small></div>
+    <div class="left" id="l-${p}"></div>
     <div class="streak" id="s-${p}"></div>
-    <div class="badge" id="b-${p}"></div>
   </div>`;
+}
+function cupSVG(ml, i) {
+  const h = [26, 36, 46][i], w = 22;
+  return `<svg width="28" height="48" viewBox="0 0 28 48" aria-hidden="true">
+    <path d="M${14 - w / 2},${48 - h} h${w} l-2,${h - 2} q0,2 -2,2 h-${w - 8} q-2,0 -2,-2 z" fill="color-mix(in srgb,var(--me) 22%,#fff)" stroke="var(--me)" stroke-width="1.5"/>
+    <path d="M${14 - w / 2 + 1.5},${48 - h * .55} h${w - 3} l-1.6,${h * .55 - 3} h-${w - 6} z" fill="var(--me)" opacity=".7"/></svg>`;
 }
 function buildStatic() {
   $('bottles').innerHTML = Object.keys(PEOPLE).map(bottleHTML).join('');
-  $('quick').innerHTML = QUICK.map(ml => `<button class="add" data-ml="${ml}">+${ml}</button>`).join('');
-  $('who').textContent = me ? `我是 ${PEOPLE[me].name} ⇄` : '選擇身分';
-  if (me) document.documentElement.style.setProperty('--me', PEOPLE[me].color);
+  $('cups').innerHTML = QUICK.map((ml, i) => `<button class="cup" data-ml="${ml}">${cupSVG(ml, i)}<span><b>${ml}</b><small>ml</small></span></button>`).join('');
+  $('who').querySelector('span').textContent = me ? `我是 ${PEOPLE[me].name}` : '選擇身分';
+  document.documentElement.style.setProperty('--me', me ? PEOPLE[me].color : '#2EC5CE');
+  $('dockHint').textContent = me ? `記到 ${PEOPLE[me].name} 名下` : '';
   $('soloList').innerHTML = SOLO.map(s => `<li>${s}</li>`).join('');
   $('duoList').innerHTML = DUO.map(s => `<li>${s}</li>`).join('');
-  $('rDays').textContent = WATER_DAYS_NEEDED; $('rEx').textContent = EX_GOAL;
+  $('rDays').textContent = WATER_DAYS_NEEDED; $('rEx').textContent = EX_GOAL; $('rHour').textContent = pad(DAY_START_HOUR);
   $('pickBtns').innerHTML = Object.entries(PEOPLE).map(([k, v]) => `<button data-me="${k}" style="background:${v.color}">${v.name}</button>`).join('');
 }
 
@@ -226,22 +369,25 @@ function streak(p) {
 
 function renderToday() {
   const k = todayKey(), d = todayDate();
-  $('todayLabel').textContent = `${d.getMonth() + 1}/${d.getDate()}（${WD[(d.getDay() + 6) % 7]}）`;
+  $('date').innerHTML = `<b>${d.getMonth() + 1}/${d.getDate()}</b>星期${WD[(d.getDay() + 6) % 7]}`;
   for (const p in PEOPLE) {
-    const t = total(k, p), pct = Math.min(t / GOAL, 1), ok = t >= GOAL;
-    const y = t === 0 ? BOT_Y + 8 : BOT_Y - (BOT_Y - TOP_Y) * pct - 4;
-    $('w-' + p).style.transform = `translateY(${y}px)`;
+    const t = total(k, p), ok = t >= GOAL;
+    const prev = prevTotals[p];
+    if (synced && prev && prev.k === k && prev.t < GOAL && ok) setTimeout(() => celebrate(p), 700);
+    prevTotals[p] = { k, t };
+    $('w-' + p).style.transform = `translateY(${t === 0 ? BOT_Y + 10 : levelY(t) - 4}px)`;
     $('t-' + p).textContent = Math.round(t / GOAL * 100) + '%';
-    $('o-' + p).setAttribute('stroke', ok ? '#22b07d' : '#b9c7d4');
-    $('a-' + p).textContent = `${fmt(t)} / ${fmt(GOAL)} ml`;
+    $('g-' + p).setAttribute('stroke', ok ? '#FFC94D' : 'rgba(255,255,255,.4)');
+    $('bt-' + p).classList.toggle('done', ok);
+    $('a-' + p).innerHTML = `${fmt(t)}<small>ml</small>`;
+    const l = $('l-' + p);
+    l.className = 'left' + (ok ? ' ok' : '');
+    l.textContent = ok ? '今天達標了 ✓' : `還差 ${fmt(GOAL - t)} ml`;
     const s = streak(p);
-    $('s-' + p).textContent = s >= 2 ? `🔥 連續達標 ${s} 天` : '';
-    const b = $('b-' + p);
-    b.className = 'badge' + (ok ? ' ok' : '');
-    b.textContent = ok ? '✅ 今日達標' : `還差 ${fmt(GOAL - t)} ml`;
+    $('s-' + p).textContent = s >= 2 ? `連續達標 ${s} 天` : '';
   }
   const mine = me ? entries(k, me).map(([, e]) => e).sort((a, b) => a.ts - b.ts) : [];
-  $('log').textContent = mine.length ? '今天紀錄：' + mine.map(e => { const t = new Date(e.ts); return `${pad(t.getHours())}:${pad(t.getMinutes())} +${e.ml}`; }).join('　') : '';
+  $('log').innerHTML = mine.map(e => { const t = new Date(e.ts); return `<span>${pad(t.getHours())}:${pad(t.getMinutes())}<b>+${fmt(+e.ml)}</b></span>`; }).join('');
 }
 
 function weekStats(mon, p) {
@@ -251,65 +397,143 @@ function weekStats(mon, p) {
 
 function renderWeek() {
   const mon = addDays(mondayOf(todayDate()), weekOffset * 7), sun = addDays(mon, 6), tk = todayKey();
-  $('wTitle').textContent = `${mon.getMonth() + 1}/${mon.getDate()} – ${sun.getMonth() + 1}/${sun.getDate()}${weekOffset === 0 ? '（本週）' : ''}`;
+  const label = weekOffset === 0 ? '這週' : weekOffset === -1 ? '上週' : `${-weekOffset} 週前`;
+  $('wTitle').innerHTML = `${label}<span>${mon.getMonth() + 1}/${mon.getDate()} – ${sun.getMonth() + 1}/${sun.getDate()}</span>`;
   $('nextW').disabled = weekOffset >= 0;
   const pass = {};
   $('week').innerHTML = Object.entries(PEOPLE).map(([p, v]) => {
     const st = weekStats(mon, p);
     pass[p] = st.water >= WATER_DAYS_NEEDED && st.ex >= EX_GOAL;
     const cells = [...Array(7)].map((_, i) => {
-      const d = addDays(mon, i), k = keyOf(d), t = total(k, p), pct = Math.min(t / GOAL, 1), fut = k > tk;
-      const cls = ['day', fut && 'future', k === tk && 'today', p === me && !fut && 'mine', t >= GOAL && 'full'].filter(Boolean).join(' ');
-      return `<div class="${cls}" data-k="${k}" data-p="${p}">
-        <div class="fill" style="height:${pct * 100}%;background:${v.color}"></div>
-        <span class="dn">${WD[i]}</span><span class="dd">${d.getDate()}</span>
-        <span class="ex">${exercised(k, p) ? '🏃' : ''}</span></div>`;
+      const d = addDays(mon, i), k = keyOf(d), t = total(k, p), fut = k > tk, ex = exercised(k, p);
+      const mine = p === me && !fut;
+      const cls = ['d', fut && 'future', k === tk && 'today', mine && 'mine'].filter(Boolean).join(' ');
+      return `<div class="${cls}" data-k="${k}" ${mine ? `role="button" tabindex="0" aria-label="${d.getMonth() + 1}/${d.getDate()} 運動${ex ? '（已標記）' : ''}"` : ''}>
+        <span class="wd">${WD[i]}</span>
+        <div class="tube ${t >= GOAL ? 'full' : ''}"><div class="lv" style="height:${Math.min(t / GOAL, 1) * 100}%;background:${v.color}"></div><span class="n">${d.getDate()}</span></div>
+        <span class="ex ${ex ? 'on' : mine ? 'add' : ''}" style="--c:${v.color}">${ex ? '🏃' : mine ? '+' : ''}</span>
+      </div>`;
     }).join('');
-    return `<div class="person"><div class="phead"><b style="color:${v.color}">${v.name}</b>
-      <span>💧 ${st.water}/${WATER_DAYS_NEEDED} 天　🏃 ${st.ex}/${EX_GOAL} 天</span></div>
-      <div class="days">${cells}</div></div>`;
+    return `<div class="person">
+      <div class="p-head">
+        <div class="p-name"><i style="background:${v.color}"></i>${v.name}</div>
+        <div class="meters">
+          <span class="meter ${st.water >= WATER_DAYS_NEEDED ? 'done' : ''}">喝水 <b>${st.water}/${WATER_DAYS_NEEDED}</b></span>
+          <span class="meter ${st.ex >= EX_GOAL ? 'done' : ''}">運動 <b>${st.ex}/${EX_GOAL}</b></span>
+        </div>
+      </div>
+      <div class="tubes">${cells}</div>
+    </div>`;
   }).join('');
   renderSettle(mon, pass);
 }
 
+let justDrew = null;
 function renderSettle(mon, pass) {
   const wk = keyOf(mon), el = $('settle');
-  const line = Object.entries(PEOPLE).map(([p, v]) => `${v.name}：${pass[p] ? '<span class="pass">達標</span>' : '<span class="fail">未達標</span>'}`).join('　');
+  const res = `<div class="res">${Object.entries(PEOPLE).map(([p, v]) => `<span class="${pass[p] ? 'y' : 'n'}">${v.name} ${pass[p] ? '達標' : weekOffset === 0 ? '還沒達標' : '未達標'}</span>`).join('')}</div>`;
   if (weekOffset === 0) {
-    el.innerHTML = `📅 本週進行中，下週一 ${pad(DAY_START_HOUR)}:00 結算<br>目前：${line}`;
+    el.innerHTML = `<div class="ticket"><h3>這週還在進行中</h3><p>下週一 ${pad(DAY_START_HOUR)}:00 結算，到時候沒達標的人要抽懲罰。</p>${res}</div>`;
     return;
   }
   const fails = Object.keys(PEOPLE).filter(p => !pass[p]);
-  if (!fails.length) { el.innerHTML = `🎉 兩人都達標！<br>${line}`; return; }
+  if (!fails.length) {
+    el.innerHTML = `<div class="ticket good"><h3>兩個人都達標了</h3><p>這週不用懲罰，繼續保持。</p>${res}</div>`;
+    return;
+  }
   const pun = data.punish?.[wk];
   if (pun) {
-    const who = pun.type === 'duo' ? '兩人一起' : (pun.who || []).map(p => PEOPLE[p]?.name).join('、');
-    el.innerHTML = `${line}<div class="pun">🎲 ${who}：${pun.text}
-      <label><input type="checkbox" id="punDone" ${pun.done ? 'checked' : ''}> 已完成懲罰</label></div>`;
+    const who = pun.type === 'duo' ? '兩個人一起' : (pun.who || []).map(p => PEOPLE[p]?.name).join('、') + ' 要做';
+    el.innerHTML = `<div class="ticket"><h3>本週懲罰</h3>${res}
+      <div class="pun ${justDrew === wk ? 'reveal' : ''}"><div class="who">${esc(who)}</div><div class="what">${esc(pun.text)}</div>
+      <label><input type="checkbox" id="punDone" ${pun.done ? 'checked' : ''}>懲罰已完成</label></div></div>`;
+    justDrew = null;
     $('punDone').onchange = e => db.ref(`punish/${wk}/done`).set(e.target.checked);
   } else {
-    el.innerHTML = `${line}<br><button class="draw" id="drawBtn">🎲 抽${fails.length === 2 ? '雙人' : '單人'}懲罰</button>`;
+    el.innerHTML = `<div class="ticket"><h3>有人沒達標</h3><p>${fails.length === 2 ? '兩個人都沒達標，抽一個雙人懲罰。' : `${PEOPLE[fails[0]].name} 沒達標，抽一個單人懲罰。`}</p>${res}
+      <button class="draw" id="drawBtn">抽懲罰</button></div>`;
     $('drawBtn').onclick = () => {
+      if (!db) return;
       const pick = a => a[Math.floor(Math.random() * a.length)];
+      justDrew = wk;
       db.ref(`punish/${wk}`).transaction(cur => {
-        if (cur) return; // 已經有人抽過了
+        if (cur) return;
         return fails.length === 2 ? { type: 'duo', who: fails, text: pick(DUO) } : { type: 'solo', who: fails, text: pick(SOLO) };
       });
     };
   }
 }
 
+
+// ---------- 達標動畫 ----------
+const prevTotals = {};
+let synced = false;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx = $('fx'), ctx = fx.getContext('2d');
+let parts = [], raf = 0;
+function sizeFx() { const r = devicePixelRatio || 1; fx.width = innerWidth * r; fx.height = innerHeight * r; }
+addEventListener('resize', sizeFx); sizeFx();
+const rnd = (a, b) => a + Math.random() * (b - a);
+function drawPart(q) {
+  ctx.save(); ctx.globalAlpha = Math.max(0, 1 - q.age / q.life); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.fillStyle = q.color;
+  if (q.shape === 'drop') {
+    const s = q.size; ctx.rotate(Math.atan2(q.vy, q.vx) - q.rot + Math.PI / 2);
+    ctx.beginPath(); ctx.moveTo(0, -s * 1.6); ctx.quadraticCurveTo(s, 0, 0, s); ctx.quadraticCurveTo(-s, 0, 0, -s * 1.6); ctx.fill();
+  } else if (q.shape === 'strip') {
+    ctx.scale(1, Math.cos(q.age * .15 + q.size)); ctx.fillRect(-q.size, -q.size * .45, q.size * 2, q.size * .9);
+  } else if (q.shape === 'star') {
+    ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? q.size * .45 : q.size, a = i * Math.PI / 5; ctx.lineTo(Math.sin(a) * r, -Math.cos(a) * r); } ctx.fill();
+  } else { ctx.beginPath(); ctx.arc(0, 0, q.size * .6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+function loop() {
+  const r = devicePixelRatio || 1; ctx.setTransform(r, 0, 0, r, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(q => q.age < q.life && q.y < innerHeight + 40);
+  for (const q of parts) {
+    q.age++; q.vy += q.g; q.vx *= q.drag; q.vy *= q.drag; q.x += q.vx + Math.sin(q.age * .08 + q.size) * q.sway; q.y += q.vy; q.rot += q.vr;
+    drawPart(q);
+  }
+  raf = parts.length ? requestAnimationFrame(loop) : 0;
+}
+function add(q) { parts.push(Object.assign({ age: 0, rot: rnd(0, 6), vr: rnd(-.2, .2), drag: .99, sway: 0 }, q)); if (!raf) raf = requestAnimationFrame(loop); }
+function celebrate(p) {
+  const both = Object.keys(PEOPLE).every(x => total(todayKey(), x) >= GOAL);
+  $('winText').textContent = both ? '兩個人今天都喝滿 2.5L 了' : `${PEOPLE[p].name} 今天喝滿 2.5L 了`;
+  const w = $('win'); w.classList.remove('show'); void w.offsetWidth; w.classList.add('show');
+  navigator.vibrate?.([30, 50, 80]);
+  if (reduceMotion) return;
+  const bt = $('bt-' + p), svg = bt.querySelector('svg');
+  bt.classList.remove('win'); void bt.offsetWidth; bt.classList.add('win');
+  for (let i = 0; i < 3; i++) setTimeout(() => { const r = document.createElement('span'); r.className = 'ring'; bt.appendChild(r); setTimeout(() => r.remove(), 1400); }, i * 220);
+  const b = svg.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height * .12;
+  const c = PEOPLE[p].color, palette = ['#FFC94D', '#FFFFFF', PEOPLE.ian.color, PEOPLE.sonia.color, '#FF7A59'];
+  // 從瓶口噴出水花
+  for (let i = 0; i < 70; i++) { const a = -Math.PI / 2 + rnd(-1.1, 1.1), v = rnd(6, 14); add({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .34, life: rnd(60, 100), size: rnd(3, 6), color: Math.random() < .75 ? c : '#fff', shape: 'drop' }); }
+  // 金色星星爆開
+  setTimeout(() => { for (let i = 0; i < 26; i++) { const a = rnd(0, Math.PI * 2), v = rnd(3, 8); add({ x: cx, y: cy + 40, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: .12, drag: .96, life: rnd(50, 80), size: rnd(5, 9), color: '#FFC94D', shape: 'star', vr: .15 }); } }, 150);
+  // 彩帶從上方落下
+  setTimeout(() => { const n = both ? 260 : 150; for (let i = 0; i < n; i++) add({ x: rnd(0, innerWidth), y: rnd(-120, -10), vx: rnd(-1.5, 1.5), vy: rnd(1.5, 4), g: .05, drag: .995, sway: rnd(.5, 1.5), life: 260, size: rnd(4, 8), color: palette[i % palette.length], shape: Math.random() < .7 ? 'strip' : 'dot', vr: rnd(-.15, .15) }); }, 300);
+}
+
 function render() { renderToday(); renderWeek(); }
 
-// --- 動作 ---
+// ---------- 動作 ----------
 function needMe() { if (!me) { $('pick').classList.add('show'); return true; } return !db; }
+function popAt(p, ml) {
+  const b = $('bt-' + p); if (!b) return;
+  const s = document.createElement('span');
+  s.className = 'pop'; s.style.color = PEOPLE[p].color; s.textContent = `+${fmt(ml)}`;
+  b.appendChild(s); setTimeout(() => s.remove(), 1200);
+}
 function addWater(ml) {
   if (needMe()) return;
   ml = Math.round(+ml);
   if (!(ml > 0 && ml <= 5000)) return;
   db.ref(`water/${todayKey()}/${me}`).push({ ml, ts: Date.now() });
+  popAt(me, ml);
+  navigator.vibrate?.(12);
 }
-$('quick').onclick = e => { const b = e.target.closest('[data-ml]'); if (b) addWater(b.dataset.ml); };
+$('cups').onclick = e => { const b = e.target.closest('[data-ml]'); if (b) addWater(b.dataset.ml); };
 $('addCustom').onclick = () => { addWater($('custom').value); $('custom').value = ''; };
 $('custom').onkeydown = e => { if (e.key === 'Enter') $('addCustom').click(); };
 $('undo').onclick = () => {
@@ -317,10 +541,12 @@ $('undo').onclick = () => {
   const k = todayKey(), last = entries(k, me).sort((a, b) => b[1].ts - a[1].ts)[0];
   if (last && confirm(`撤銷最後一筆 +${last[1].ml} ml？`)) db.ref(`water/${k}/${me}/${last[0]}`).remove();
 };
-$('week').onclick = e => {
-  const c = e.target.closest('.day.mine'); if (!c || needMe()) return;
+function toggleEx(el) {
+  const c = el.closest('.d.mine'); if (!c || needMe()) return;
   db.ref(`exercise/${c.dataset.k}/${me}`).set(exercised(c.dataset.k, me) ? null : true);
-};
+}
+$('week').onclick = e => toggleEx(e.target);
+$('week').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleEx(e.target); } };
 $('prevW').onclick = () => { weekOffset--; renderWeek(); };
 $('nextW').onclick = () => { if (weekOffset < 0) { weekOffset++; renderWeek(); } };
 $('who').onclick = () => $('pick').classList.add('show');
@@ -330,17 +556,19 @@ $('pickBtns').onclick = e => {
   $('pick').classList.remove('show'); buildStatic(); render();
 };
 
-// --- 啟動 ---
+// ---------- 啟動 ----------
 buildStatic(); render();
 if (!me) $('pick').classList.add('show');
 if (!configured) $('warn').style.display = 'block';
 else {
   firebase.initializeApp(firebaseConfig);
   db = firebase.database();
-  db.ref().on('value', s => { data = s.val() || {}; render(); });
-  db.ref('.info/connected').on('value', s => { $('status').textContent = s.val() ? '' : '離線'; });
+  db.ref().on('value', s => { data = s.val() || {}; render(); synced = true; });
+  let first = true;
+  db.ref('.info/connected').on('value', s => { if (first) { first = false; return; } $('status').textContent = s.val() ? '' : '目前離線，恢復連線後會自動同步'; });
 }
 setInterval(render, 60000);
+if (location.hash === '#celebrate') setTimeout(() => celebrate(me || 'ian'), 800); // 預覽動畫用
 </script>
 </body>
 </html>
