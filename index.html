@@ -152,6 +152,7 @@ details[open] summary::after{content:"－"}
 
 /* ---------- 達標動畫 ---------- */
 .bottle.done svg{filter:drop-shadow(0 0 14px rgba(245,184,46,.55))}
+.bottle.done{cursor:pointer}
 .bottle.win svg{animation:jump 1.3s cubic-bezier(.3,1.4,.5,1)}
 @keyframes jump{0%{transform:none}14%{transform:translateY(8px) scale(1.14,.84)}38%{transform:translateY(-64px) scale(.9,1.12) rotate(-14deg)}54%{transform:translateY(-72px) rotate(12deg)}74%{transform:translateY(6px) scale(1.12,.88)}88%{transform:translateY(-12px) rotate(-3deg)}100%{transform:none}}
 .ring{position:absolute;left:50%;top:42%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:4px solid var(--gold);pointer-events:none;animation:ring 1.3s ease-out forwards}
@@ -262,6 +263,7 @@ body.shake .hero{animation:shake .5s}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 // ===== 1. 貼上你的 Firebase 設定 =====
+const firebaseConfig = {
 const firebaseConfig = {
   apiKey: "AIzaSyCs3YiF4Ye2XPZhIEl7fchff00YE6kC4HY",
   authDomain: "water-tracker-e22d2.firebaseapp.com",
@@ -430,7 +432,8 @@ function renderToday() {
   $('date').innerHTML = `<b>${d.getMonth() + 1}/${d.getDate()}</b>星期${WD[(d.getDay() + 6) % 7]}`;
   for (const p in PEOPLE) {
     const t = total(k, p), ok = t >= GOAL;
-    if (synced && ok && !seen(`cel-${k}-${p}`)) { markSeen(`cel-${k}-${p}`); newly.push(p); }
+    if (synced && ok && shownFor[p] !== k) newly.push(p);
+    shownFor[p] = ok ? k : null;
     $('w-' + p).style.transform = `translateY(${t === 0 ? shapeOf(p).bot + 10 : levelY(t, p) - 4}px)`;
     $('t-' + p).textContent = Math.round(t / GOAL * 100) + '%';
     $('g-' + p).setAttribute('stroke', ok ? '#F5B82E' : `color-mix(in srgb,${PEOPLE[p].color} 55%,#9AA6AF)`);
@@ -524,8 +527,16 @@ function renderSettle(mon, pass) {
 
 // ---------- 達標動畫 ----------
 let synced = false;
-const seen = k => { try { return localStorage.getItem(k) === '1'; } catch { return false; } };
-const markSeen = k => { try { localStorage.setItem(k, '1'); } catch {} };
+let shownFor = {};
+// 每次打開或切回 App 時，已達標的人都重播一次
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && synced) { shownFor = {}; render(); } });
+addEventListener('pageshow', e => { if (e.persisted && synced) { shownFor = {}; render(); } });
+// 點已達標的水壺也可以重播
+$('bottles').addEventListener('click', e => {
+  const bt = e.target.closest('.bottle'); if (!bt) return;
+  const p = bt.id.replace('bt-', '');
+  if (total(todayKey(), p) >= GOAL) celebrate([p]);
+});
 const fx = $('fx'), ctx = fx.getContext('2d');
 let parts = [], raf = 0;
 function sizeFx() { const r = devicePixelRatio || 1; fx.width = innerWidth * r; fx.height = innerHeight * r; }
